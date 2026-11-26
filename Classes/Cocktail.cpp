@@ -40,7 +40,7 @@ bool Cocktail::init()
         }
     }
 
-   
+    
     int typeChance = cocos2d::random(0, 9); // число який буде коктель
     int tagToSet = TAG_GOOD_COCKTAIL; // тег коктелю
     std::string frameName; // розсташування фото спрайта
@@ -103,7 +103,7 @@ void Cocktail::throwFromBartender(Vec2 handStartPos, float bartenderX)
     auto launch = CallFunc::create([this, bartenderX]() {
         auto visibleSize = Director::getInstance()->getVisibleSize();
 
-        // 1. Вибираємо випадкову цільову точку X строго всередині екрана
+        // Вибираємо випадкову цільову точку X строго всередині 
         float margin = 100.0f; // відступ від країв сцени
         float noDropRadius = 200.0f; // зона біля бармена, куди не кидаємо
         float targetX = 0.0f;
@@ -112,7 +112,7 @@ void Cocktail::throwFromBartender(Vec2 handStartPos, float bartenderX)
             targetX = cocos2d::random(margin, visibleSize.width - margin);
         } while (std::abs(targetX - bartenderX) < noDropRadius);
 
-        // 2. Висота підкидання вгору
+        // Висота підкидання вгору
         float vy = cocos2d::random(150.0f, 230.0f);
 
 

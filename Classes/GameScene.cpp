@@ -102,6 +102,7 @@ bool GameScene::init()
     return true;
 }
 
+//  ол≥з≥њ оф≥ц≥анта ≥ коктел≥в
 bool GameScene::onCollision(PhysicsContact& contact)
 {
     auto nodeA = contact.getShapeA()->getBody()->getNode();
@@ -111,11 +112,15 @@ bool GameScene::onCollision(PhysicsContact& contact)
     int tagA = nodeA->getTag();
     int tagB = nodeB->getTag();
 
-    // 1. ќф≥ц≥ант (1) зловив ’ќ–ќЎ»… коктейль (2) -> +1 очко
-    if ((tagA == 1 && tagB == 2) || (tagA == 2 && tagB == 1))
+    // ѕерев≥рка чи зловив оф≥ц≥ант хороший коктель
+    if ((tagA == TAG_WAITER && tagB == TAG_GOOD_COCKTAIL) || (tagA == TAG_GOOD_COCKTAIL && tagB == TAG_WAITER))
     {
-        Node* cocktailNode = (tagA == 2) ? nodeA : nodeB;
-        cocktailNode->setTag(0);
+        Node* cocktailNode;
+        if (tagA == TAG_GOOD_COCKTAIL) cocktailNode = nodeA;
+        else cocktailNode = nodeB;
+        
+        
+        cocktailNode->setTag(TAG_NONE);
         cocktailNode->setVisible(false);
 
         cocktailNode->scheduleOnce([cocktailNode](float dt) {
@@ -125,11 +130,14 @@ bool GameScene::onCollision(PhysicsContact& contact)
         score++;
         scoreLabel->setString("Score: " + std::to_string(score));
     }
-    // 2. ќф≥ц≥ант (1) зловив  ќ “≈…Ћ№ —ћ≈–“≤ (3) -> -1 житт€
-    else if ((tagA == 1 && tagB == 3) || (tagA == 3 && tagB == 1))
+    // „и зловив оф≥ц≥ант коктель смерт≥
+    else if ((tagA == TAG_WAITER && tagB == TAG_BAD_COCKTAIL) || (tagA == TAG_BAD_COCKTAIL && tagB == TAG_WAITER))
     {
-        Node* cocktailNode = (tagA == 3) ? nodeA : nodeB;
-        cocktailNode->setTag(0);
+        Node* cocktailNode;
+        if (tagA == TAG_BAD_COCKTAIL) cocktailNode = nodeA;
+        else cocktailNode = nodeB;
+
+        cocktailNode->setTag(TAG_NONE);
         cocktailNode->setVisible(false);
 
         cocktailNode->scheduleOnce([cocktailNode](float dt) {
@@ -138,11 +146,14 @@ bool GameScene::onCollision(PhysicsContact& contact)
 
         this->loseLife();
     }
-    // 3. ќф≥ц≥ант зловив ц≥лющий коктейль -> +1 житт€
+    // „и оф≥ц≥ант зловив ц≥лющий коктейль 
     else if ((tagA == TAG_WAITER && tagB == TAG_HEAL_COCKTAIL) ||
         (tagA == TAG_HEAL_COCKTAIL && tagB == TAG_WAITER))
     {
-        Node* cocktailNode = (tagA == TAG_HEAL_COCKTAIL) ? nodeA : nodeB;
+        Node* cocktailNode;
+        if (tagA == TAG_HEAL_COCKTAIL) cocktailNode = nodeA;
+        else cocktailNode = nodeB;
+
         cocktailNode->setTag(TAG_NONE);
         cocktailNode->setVisible(false);
 
