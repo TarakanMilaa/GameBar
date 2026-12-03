@@ -27,14 +27,15 @@ bool MainMenuScene::init()
 
     float boardX = size.width * 0.69f;
 
-    // (кнопка) передає картинки звичайного і натиснутого стану, прив'язує функцію menuPlayCallback
+    // Кнопка грати
     auto normalPlay = Sprite::create("PlayButton.png");
     auto selectedPlay = Sprite::create("PlayButton.png");
-    selectedPlay->setColor(Color3B(150, 150, 150)); // затемнення натиснутої
+    selectedPlay->setColor(Color3B(150, 150, 150)); 
     auto playItem = MenuItemSprite::create(normalPlay, selectedPlay, CC_CALLBACK_1(MainMenuScene::menuPlayCallback, this));
     playItem->setScale(0.5f);
     playItem->setPosition(Vec2(boardX, size.height * 0.65f));
 
+    // Кнопка правила
     auto normalRules = Sprite::create("RegulationsButton.png");
     auto selectedRules = Sprite::create("RegulationsButton.png");
     selectedRules->setColor(Color3B(150, 150, 150));
@@ -42,6 +43,7 @@ bool MainMenuScene::init()
     rulesItem->setScale(0.5f);
     rulesItem->setPosition(Vec2(boardX, size.height * 0.5f));
 
+    // Кнопка вихід
     auto normalExit = Sprite::create("ExitButton.png");
     auto selectedExit = Sprite::create("ExitButton.png");
     selectedExit->setColor(Color3B(150, 150, 150));
@@ -49,41 +51,43 @@ bool MainMenuScene::init()
     exitItem->setScale(0.5f);
     exitItem->setPosition(Vec2(size.width - 250, 100));
 
-    // (нова кнопка) "Статистика" на барній стійці зліва з програмним затемненням
+    // Кнопка статистика
     auto normalStats = Sprite::create("StatButton.png");
     auto selectedStats = Sprite::create("StatButton.png");
-    selectedStats->setColor(Color3B(150, 150, 150)); // затемнення натиснутої
+    selectedStats->setColor(Color3B(150, 150, 150)); 
     auto statsItem = MenuItemSprite::create(normalStats, selectedStats, CC_CALLBACK_1(MainMenuScene::menuStatsCallback, this));
-    statsItem->setScale(0.13f); // масштабуємо, щоб вона акуратно виглядала на стійці
-    // розміщуємо на барній стійці зліва (приблизні координати на основі візуального аналізу інтер'єру)
+    statsItem->setScale(0.13f);
     statsItem->setPosition(Vec2(170, 160));
 
-    // об'єднання всіх кнопок в об'єкт Меню (додано statsItem)
     auto menu = Menu::create(playItem, rulesItem, exitItem, statsItem, NULL);
-    menu->setPosition(Vec2(0, 0)); // позиції 0, бо об'єкти мають координати
+    menu->setPosition(Vec2(0, 0)); 
     this->addChild(menu, 1);
 
     return true;
 }
 
-void MainMenuScene::menuPlayCallback(Ref* pSender) // "Грати"
+// Грати
+void MainMenuScene::menuPlayCallback(Ref* pSender) 
 {
-    auto scene = SetupScene::createScene(); // створює нову сцену
-    Director::getInstance()->replaceScene(scene); // повна заміна сцени на іншу
+    auto scene = SetupScene::createScene(); 
+    Director::getInstance()->replaceScene(scene); 
 }
 
-void MainMenuScene::menuRulesCallback(Ref* pSender) // "Правила"
+// Правила
+void MainMenuScene::menuRulesCallback(Ref* pSender) 
 {
     auto scene = RulesScene::createScene();
     Director::getInstance()->replaceScene(scene);
 }
 
-void MainMenuScene::menuExitCallback(Ref* pSender) // "Вихід"
+// Вихід
+void MainMenuScene::menuExitCallback(Ref* pSender) 
 {
     Director::getInstance()->end();
 }
 
-void MainMenuScene::menuStatsCallback(Ref* pSender) // "Статистика"
+// Статистика
+void MainMenuScene::menuStatsCallback(Ref* pSender) 
 {
     auto scene = StatsScene::createScene();
     Director::getInstance()->replaceScene(scene);

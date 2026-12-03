@@ -21,14 +21,13 @@ bool StatsScene::init()
 
 	Size size = Director::getInstance()->getWinSize();
 
-	// Готове зображення фону (підстав свою назву файлу)
 	auto background = Sprite::create("StatBG.png");
 	background->setPosition(Vec2(size.width / 2, size.height / 2));
 	this->addChild(background, 0);
 
 	auto userDef = UserDefault::getInstance();
 
-	// Зчитуємо рекорди для кожного з 3 рівнів швидкості
+	// Рекорди для рівнів 
 	int bestScore1 = userDef->getIntegerForKey("BestScore_1", 0);
 	string bestName1 = userDef->getStringForKey("BestPlayer_1", u8"---");
 
@@ -38,12 +37,11 @@ bool StatsScene::init()
 	int bestScore3 = userDef->getIntegerForKey("BestScore_3", 0);
 	string bestName3 = userDef->getStringForKey("BestPlayer_3", u8"---");
 
-	// Шлях до шрифту (якщо закинула в папку Resources/fonts/, зміни на "fonts/PressStart2P-Regular.ttf")
 	string fontPath = "fonts/PressStart2P-Regular.ttf";
 
-	float boardCenterX = size.width * 0.56f; // центр самої дошки (підкрути 0.55f - 0.57f за потреби)
+	float boardCenterX = size.width * 0.56f; 
 
-	// Виводимо результати (координати Y потім легко підженеш під свою картинку)
+	// Текст 
 	auto level1Label = Label::createWithTTF(
 		u8"Рівень 1 (Повільний): " + bestName1 + u8" - " + to_string(bestScore1),
 		fontPath, 24);
@@ -65,7 +63,7 @@ bool StatsScene::init()
 	level3Label->setPosition(Vec2(boardCenterX, size.height * 0.44f));
 	this->addChild(level3Label, 1);
 
-	// Кнопка повернення в меню
+	// В меню кнопка
 	auto normalBack = Sprite::create("ToMenuButton.png");
 	auto selectedBack = Sprite::create("ToMenuButton.png");
 	selectedBack->setColor(Color3B(150, 150, 150));

@@ -60,7 +60,7 @@ bool AppDelegate::applicationDidFinishLaunching() {
     director->runWithScene(scene);
 
 #if USE_AUDIO_ENGINE
-    AudioEngine::play2d("tavern_music.mp3", true, 0.3f); //ÌÓÇÈÊÀ
+    AudioEngine::play2d("tavern_music.mp3", true, 0.2f); //ÌÓÇÈÊÀ
 #elif USE_SIMPLE_AUDIO_ENGINE
     SimpleAudioEngine::getInstance()->playBackgroundMusic("tavern_music.mp3", true);
     SimpleAudioEngine::getInstance()->setBackgroundMusicVolume(0.4f);

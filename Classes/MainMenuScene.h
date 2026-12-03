@@ -6,16 +6,15 @@
 class MainMenuScene : public cocos2d::Layer
 {
 public:
-    static cocos2d::Scene* createScene(); // об'єкт сцени
-    virtual bool init(); // метод початкових налаштувань екрану
+    static cocos2d::Scene* createScene(); 
+    virtual bool init();
 
-    // зворотній виклик при натисканні елемента меню (всі чотири)
     void menuPlayCallback(cocos2d::Ref* pSender);
     void menuRulesCallback(cocos2d::Ref* pSender);
     void menuExitCallback(cocos2d::Ref* pSender);
     void menuStatsCallback(cocos2d::Ref* pSender); 
 
-    CREATE_FUNC(MainMenuScene); // виділення пам'яті, виклик init(), керування пам'яттю
+    CREATE_FUNC(MainMenuScene);
 };
 
 #endif

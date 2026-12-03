@@ -16,7 +16,6 @@ Bartender* Bartender::create()
     return nullptr;
 }
 
-// Метод отримання кадрів зі спрайт-листа
 Vector<SpriteFrame*> Bartender::getAnimation(const char* format, int count)
 {
     auto spritecache = SpriteFrameCache::getInstance();
@@ -32,18 +31,14 @@ Vector<SpriteFrame*> Bartender::getAnimation(const char* format, int count)
 
 bool Bartender::init()
 {
-    // Завантажуємо спрайт-лист
     SpriteFrameCache::getInstance()->addSpriteFramesWithFile("barman.plist");
 
-    // Витягуємо кадри анімації
     auto frames = getAnimation("Barman_%02d.png", 6);
 
     if (!Sprite::initWithSpriteFrame(frames.front()))
     {
         return false;
     }
-
-    // Створюємо анімацію
 
     // Зчитуємо рівень гри
     int gameSpeed = UserDefault::getInstance()->getIntegerForKey("GameSpeed", 1);

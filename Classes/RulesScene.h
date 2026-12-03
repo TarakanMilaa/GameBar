@@ -8,11 +8,10 @@ class RulesScene : public cocos2d::Layer
 {
 public:
     static cocos2d::Scene* createScene();
-    virtual bool init(); //метод розміщення елементів на екрані
+    virtual bool init(); 
+    void menuBackCallback(cocos2d::Ref* pSender); 
 
-    void menuBackCallback(cocos2d::Ref* pSender); // зворотній виклик натискання кнопки
-
-    CREATE_FUNC(RulesScene); // створює метод create() і керує пам'яттю
+    CREATE_FUNC(RulesScene); 
 };
 
 #endif 

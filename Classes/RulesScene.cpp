@@ -24,18 +24,15 @@ bool RulesScene::init()
     background->setPosition(Vec2(size.width / 2, size.height / 2));
     this->addChild(background);
 
-    // (кнопка) передає картинки звичайного і натиснутого стану, прив'язує функцію
     auto normalBack = Sprite::create("BackButton.png");
     auto selectedBack = Sprite::create("BackButton.png");
-    selectedBack->setColor(Color3B(150, 150, 150)); // затемнення натиснутої
+    selectedBack->setColor(Color3B(150, 150, 150)); 
     auto backItem = MenuItemSprite::create(normalBack, selectedBack, CC_CALLBACK_1(RulesScene::menuBackCallback, this));
     backItem->setScale(0.5f);
-    // розміщуємо кнопку справа внизу під дошкою
     backItem->setPosition(Vec2(size.width - 250, 100));
 
-    // створення менб з кнопкою
     auto menu = Menu::create(backItem, NULL);
-    menu->setPosition(Vec2(0, 0));  // позиції 0, бо об'єкт має координати
+    menu->setPosition(Vec2(0, 0));  
     this->addChild(menu, 1);
 
     return true;
@@ -43,6 +40,6 @@ bool RulesScene::init()
 
 void RulesScene::menuBackCallback(Ref* pSender)
 {
-    auto scene = MainMenuScene::createScene(); // сцена головного меню
-    Director::getInstance()->replaceScene(scene); // заміна поточної сцени правил на сцену меню
+    auto scene = MainMenuScene::createScene(); 
+    Director::getInstance()->replaceScene(scene); 
 }

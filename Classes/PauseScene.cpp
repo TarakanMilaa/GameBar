@@ -20,12 +20,11 @@ bool PauseScene::init()
 
 	Size size = Director::getInstance()->getWinSize();
 
-	// Фон екрана паузи (підстав свою назву файлу)
 	auto background = Sprite::create("PauseBG.png");
 	background->setPosition(Vec2(size.width / 2, size.height / 2));
 	this->addChild(background, 0);
 
-	// Кнопка "Продовжити"
+	// Продовжити кнопка
 	auto normalResume = Sprite::create("ContinueButton.png");
 	auto selectedResume = Sprite::create("ContinueButton.png");
 	selectedResume->setColor(Color3B(150, 150, 150));
@@ -33,7 +32,6 @@ bool PauseScene::init()
 	resumeItem->setScale(0.17f);
 	resumeItem->setPosition(Vec2(size.width / 2, size.height * 0.60f));
 
-	// Кнопка "В меню"
 	auto normalMenu = Sprite::create("ToMenuButton.png");
 	auto selectedMenu = Sprite::create("ToMenuButton.png");
 	selectedMenu->setColor(Color3B(150, 150, 150));
@@ -45,7 +43,7 @@ bool PauseScene::init()
 	menu->setPosition(Vec2(0, 0));
 	this->addChild(menu, 1);
 
-	// Повернення в гру на клавішу Esc
+	// Зняття паузи
 	auto keyListener = EventListenerKeyboard::create();
 	keyListener->onKeyPressed = [this](EventKeyboard::KeyCode keyCode, Event* event)
 		{
@@ -61,13 +59,12 @@ bool PauseScene::init()
 
 void PauseScene::menuResumeCallback(Ref* pSender)
 {
-	// Закриваємо PauseScene — гра миттєво продовжується з того ж місця
+	// продовження з того ж місця 
 	Director::getInstance()->popScene();
 }
 
 void PauseScene::menuToMenuCallback(Ref* pSender)
 {
-	// Спочатку знімаємо паузу зі стека, потім замінюємо GameScene на головне меню
 	Director::getInstance()->popScene();
 	Director::getInstance()->replaceScene(MainMenuScene::createScene());
 }
